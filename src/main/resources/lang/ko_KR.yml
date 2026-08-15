@@ -1,0 +1,104 @@
+prefix: "&8[&bImageTiles&8] &r"
+
+help:
+  lines:
+    - "&f/image create <이름> <파일 또는 URL> [--size auto|가로x세로] [--fit contain|cover|stretch]"
+    - "&7  크기 생략 또는 auto: 원본 크기로 자동 계산, 1타일 = 128x128 지도 픽셀"
+    - "&f/image list &7- 등록된 이미지 목록"
+    - "&f/image info <이름> &7- 이미지 정보 확인"
+    - "&f/image give <이름> &7- 가상 지도 전용 정책 확인"
+    - "&f/image place <이름> [거리] &7- 바라보는 앞에 가상 이미지 배치"
+    - "&f/image placements &7- 저장된 가상 이미지 배치 목록"
+    - "&f/image unplace <ID> &7- 가상 이미지 배치 제거"
+    - "&f/image delete <이름> &7- 이미지 정의 제거"
+    - "&f/image language &7- 감지된 메시지 언어 확인"
+  lines-v2:
+    - "&f/image create <이름> <파일 또는 URL> [--size auto|가로x세로] [--fit contain|cover|stretch]"
+    - "&7  크기 생략 또는 auto: 원본 크기로 자동 계산, 1타일 = 128x128 지도 픽셀"
+    - "&f/image list &7- 등록된 이미지 목록"
+    - "&f/image info <이름> &7- 이미지 정보 확인"
+    - "&f/image give <이름> &7- 가상 지도 전용 정책 확인"
+    - "&f/image place <이름> [거리] &7- 바라보는 앞에 가상 이미지 배치"
+    - "&f/image placements &7- 저장된 가상 이미지 배치 목록"
+    - "&f/image unplace <ID> &7- 가상 이미지 배치 제거"
+    - "&f/image delete <이름> &7- 이미지 정의 제거"
+    - "&f/image language &7- 감지된 메시지 언어 확인"
+
+  lines-v3:
+    - "&f/image create <이름> <파일 또는 URL> [--size auto|가로x세로] [--fit contain|cover|stretch]"
+    - "&7  크기를 생략하거나 auto로 지정하면 원본 비율로 계산합니다. 타일 1개는 128x128 픽셀입니다."
+    - "&f/image list &7- 등록된 이미지 목록"
+    - "&f/image info <이름> &7- 이미지 정보 확인"
+    - "&f/image place <이름> [거리] [auto|north|south|east|west|up|down]"
+    - "&7  up은 바닥, down은 천장에 배치합니다. Minecraft 1.13 이상에서 지원됩니다."
+    - "&f/image placements &7- 저장된 가상 이미지 배치 목록"
+    - "&f/image unplace <ID> &7- 가상 이미지 배치 제거"
+    - "&f/image delete <이름> &7- 이미지 정의 제거"
+    - "&f/image language &7- 감지된 메시지 언어 확인"
+
+error:
+  invalid-facing: "&c방향은 auto, north, south, east, west, up, down 중 하나여야 합니다."
+  horizontal-unsupported: "&c바닥과 천장 이미지는 Minecraft 1.13 이상에서만 지원됩니다."
+  no-permission: "&c이 명령을 사용할 권한이 없습니다."
+  player-only: "&c플레이어만 사용할 수 있는 명령입니다."
+  invalid-name: "&c이름에는 문자, 숫자, 마침표, 밑줄, 하이픈을 1~64자까지 사용할 수 있습니다."
+  invalid-create: "&ccreate 인자가 올바르지 않습니다: {reason}"
+  invalid-distance: "&c배치 거리는 1부터 {max} 사이의 정수여야 합니다."
+  duplicate: "&f{name}&c 이름의 이미지가 이미 존재하거나 생성 중입니다."
+  not-found: "&f{name}&c 이름의 이미지가 없습니다."
+  placement-not-found: "&f{id}&c ID와 일치하는 배치를 하나로 특정할 수 없습니다."
+  image-in-use: "&f{name}&c 이미지는 배치에 사용 중입니다. 먼저 해당 배치를 제거하십시오."
+  not-ready: "&f{name}&7 이미지를 아직 불러오는 중입니다. 잠시 후 다시 시도하십시오."
+  queue-full: "&c이미지 처리 대기열이 가득 찼습니다. 잠시 후 다시 시도하십시오."
+  generation-failed: "&c이미지 생성에 실패했습니다: {reason}"
+  grid-limit: "&c요청한 타일 크기가 설정된 제한을 초과합니다."
+  persistence-failed: "&c변경 내용을 저장하지 못했습니다. 레지스트리는 변경되지 않았습니다."
+  internal: "&c내부 오류가 발생했습니다. 서버 로그를 확인하십시오."
+
+create:
+  queued: "&f{name}&7 이미지를 &f{source}&7에서 비동기로 처리합니다..."
+  success: "&f{name}&a 이미지를 &f{width}x{height}&a 타일(총 {tiles}개, {pixel-width}x{pixel-height} 지도 픽셀)로 생성했습니다."
+  success-v2: "&f{name}&a 이미지를 &f{width}x{height}&a 타일(총 {tiles}개, {pixel-width}x{pixel-height} 지도 픽셀)로 생성했습니다."
+
+list:
+  empty: "&7등록된 이미지가 없습니다."
+  header: "&f등록된 이미지 ({count}개):"
+  entry: "&b{name}&7 - {width}x{height}, {state}"
+  ready: "사용 가능"
+  loading: "불러오는 중"
+
+info:
+  lines:
+    - "&b{name}&7 - {width}x{height} 타일 ({tiles}개, {pixel-width}x{pixel-height} 지도 픽셀)"
+    - "&7원본: &f{source}"
+    - "&7맞춤: &f{fit}&7, 상태: &f{state}"
+    - "&7생성자: &f{creator}"
+  lines-v2:
+    - "&b{name}&7 - {width}x{height} 타일 ({tiles}개, {pixel-width}x{pixel-height} 지도 픽셀)"
+    - "&7원본: &f{source}"
+    - "&7맞춤: &f{fit}&7, 상태: &f{state}"
+    - "&7생성자: &f{creator}"
+
+give:
+  virtual-only: "&f{name}&7 이미지는 가상 패킷만 사용합니다. ImageTiles는 물리 지도 아이템이나 월드 지도 저장 파일을 생성하지 않습니다."
+
+place:
+  queued: "&f{name}&7 가상 이미지 배치를 저장합니다..."
+  success: "&f{name}&a 가상 이미지를 &f{world} {x}, {y}, {z}&a에 배치했습니다. ID: &f{id}"
+
+placements:
+  empty: "&7저장된 가상 이미지 배치가 없습니다."
+  header: "&f가상 이미지 배치 ({count}개):"
+  entry: "&b{id}&7 - &f{name}&7, {world} {x}, {y}, {z}, {facing}"
+
+unplace:
+  queued: "&f{id}&7 가상 이미지 배치를 제거하는 중입니다..."
+  success: "&f{id}&a 가상 이미지 배치(&f{name}&a)를 제거했습니다."
+
+delete:
+  queued: "&f{name}&7 이미지 제거 상태를 저장합니다..."
+  success: "&f{name}&a 이미지 정의를 제거했습니다. 더 이상 쓰이지 않는 URL 반입 파일과 캐시는 정리됩니다."
+  success-v2: "&f{name}&a 이미지 정의를 제거했습니다. 더 이상 쓰이지 않는 URL 반입 파일과 캐시는 정리됩니다."
+
+language:
+  current: "&7감지된 언어: &f{locale}&7. 사용 가능한 언어: &f{available}"

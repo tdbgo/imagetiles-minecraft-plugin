@@ -1,0 +1,48 @@
+language:
+  default: ko_KR
+  fallback: en_US
+  use-player-locale: true
+
+generation:
+  default-fit: contain
+  # 1 tile is 128x128 map pixels. Automatic sizing keeps the source's natural
+  # tile resolution until one of these deliberately generous safety caps.
+  max-file-size-mib: 64
+  max-source-pixels: 64000000
+  max-columns: 32
+  max-rows: 32
+  max-tiles: 256
+  worker-queue-size: 4
+
+# URLs are downloaded once into plugins/ImageTiles/imports and are never
+# fetched again during restart restoration. HTTP is disabled by default.
+imports:
+  enabled: true
+  allow-http: false
+  max-redirects: 3
+  connect-timeout-ms: 5000
+  read-timeout-ms: 15000
+  total-timeout-ms: 30000
+  max-url-length: 2048
+
+# One-shot importer for the legacy Images/CustomImages 2.5.x SQLite database.
+# dry-run validates every serialized row without changing ImageTiles data.
+# apply is accepted only when ImageTiles has no existing images or placements;
+# a completion marker prevents the same source from being imported twice.
+migration:
+  custom-images:
+    mode: off
+    database: ../Images/images.db
+
+# Images are represented by client-only packet entities. No item frame is
+# added to a world or saved in a chunk.
+display:
+  default-placement-distance: 4
+  max-placement-distance: 32
+  show-distance: 64
+  hide-distance: 80
+  refresh-interval-ticks: 10
+  # Map pixels are queued rather than rejected. 64 packets are about 1 MiB of
+  # raw palette bytes per player per tick; a 256-tile display takes four ticks.
+  # Use -1 to retain the old unlimited burst behavior.
+  map-packets-per-tick: 64

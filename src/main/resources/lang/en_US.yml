@@ -1,0 +1,104 @@
+prefix: "&8[&bImageTiles&8] &r"
+
+help:
+  lines:
+    - "&f/image create <name> <file or URL> [--size auto|WIDTHxHEIGHT] [--fit contain|cover|stretch]"
+    - "&7  Omit size or use auto for natural sizing; 1 tile = 128x128 map pixels"
+    - "&f/image list &7- List registered images"
+    - "&f/image info <name> &7- Show image details"
+    - "&f/image give <name> &7- Explain the virtual-only map policy"
+    - "&f/image place <name> [distance] &7- Place a virtual image ahead of you"
+    - "&f/image placements &7- List saved virtual placements"
+    - "&f/image unplace <ID> &7- Remove a virtual placement"
+    - "&f/image delete <name> &7- Remove an image definition"
+    - "&f/image language &7- Show the detected message language"
+  lines-v2:
+    - "&f/image create <name> <file or URL> [--size auto|WIDTHxHEIGHT] [--fit contain|cover|stretch]"
+    - "&7  Omit size or use auto for natural sizing; 1 tile = 128x128 map pixels"
+    - "&f/image list &7- List registered images"
+    - "&f/image info <name> &7- Show image details"
+    - "&f/image give <name> &7- Explain the virtual-only map policy"
+    - "&f/image place <name> [distance] &7- Place a virtual image ahead of you"
+    - "&f/image placements &7- List saved virtual placements"
+    - "&f/image unplace <ID> &7- Remove a virtual placement"
+    - "&f/image delete <name> &7- Remove an image definition"
+    - "&f/image language &7- Show the detected message language"
+
+  lines-v3:
+    - "&f/image create <name> <file or URL> [--size auto|WIDTHxHEIGHT] [--fit contain|cover|stretch]"
+    - "&7  Omit size or use auto for natural sizing; 1 tile = 128x128 map pixels"
+    - "&f/image list &7- List registered images"
+    - "&f/image info <name> &7- Show image details"
+    - "&f/image place <name> [distance] [auto|north|south|east|west|up|down]"
+    - "&7  UP places on the floor; DOWN places on the ceiling (Minecraft 1.13+)"
+    - "&f/image placements &7- List saved virtual placements"
+    - "&f/image unplace <ID> &7- Remove a virtual placement"
+    - "&f/image delete <name> &7- Remove an image definition"
+    - "&f/image language &7- Show the detected message language"
+
+error:
+  invalid-facing: "&cFacing must be auto, north, south, east, west, up, or down."
+  horizontal-unsupported: "&cFloor and ceiling images require Minecraft 1.13 or newer."
+  no-permission: "&cYou do not have permission to use this command."
+  player-only: "&cThis command can only be used by a player."
+  invalid-name: "&cNames may contain letters, numbers, dots, underscores, and hyphens (1-64 characters)."
+  invalid-create: "&cInvalid create arguments: {reason}"
+  invalid-distance: "&cPlacement distance must be an integer from 1 through {max}."
+  duplicate: "&cAn image named &f{name}&c already exists or is being created."
+  not-found: "&cNo image named &f{name}&c exists."
+  placement-not-found: "&cNo single placement matches ID &f{id}&c."
+  image-in-use: "&cThe image &f{name}&c is used by a placement. Remove its placements first."
+  not-ready: "&e{name}&7 is still loading. Try again shortly."
+  queue-full: "&cThe image worker queue is full. Try again later."
+  generation-failed: "&cImage creation failed: {reason}"
+  grid-limit: "&cThe requested tile dimensions exceed the configured limits."
+  persistence-failed: "&cThe image could not be saved. No registry change was committed."
+  internal: "&cAn internal error occurred. Check the server log."
+
+create:
+  queued: "&7Processing &f{name}&7 from &f{source}&7 asynchronously..."
+  success: "&aCreated &f{name}&a as &f{width}x{height}&a tiles ({tiles} total, {pixel-width}x{pixel-height} map pixels)."
+  success-v2: "&aCreated &f{name}&a as &f{width}x{height}&a tiles ({tiles} total, {pixel-width}x{pixel-height} map pixels)."
+
+list:
+  empty: "&7No images are registered."
+  header: "&fRegistered images ({count}):"
+  entry: "&b{name}&7 - {width}x{height}, {state}"
+  ready: "ready"
+  loading: "loading"
+
+info:
+  lines:
+    - "&b{name}&7 - {width}x{height} tiles ({tiles} total, {pixel-width}x{pixel-height} map pixels)"
+    - "&7Source: &f{source}"
+    - "&7Fit: &f{fit}&7, state: &f{state}"
+    - "&7Created by: &f{creator}"
+  lines-v2:
+    - "&b{name}&7 - {width}x{height} tiles ({tiles} total, {pixel-width}x{pixel-height} map pixels)"
+    - "&7Source: &f{source}"
+    - "&7Fit: &f{fit}&7, state: &f{state}"
+    - "&7Created by: &f{creator}"
+
+give:
+  virtual-only: "&e{name}&7 uses virtual packets only. ImageTiles never creates physical map items or world map saved-data files."
+
+place:
+  queued: "&7Saving virtual placement for &f{name}&7..."
+  success: "&aPlaced virtual image &f{name}&a at &f{world} {x}, {y}, {z}&a. ID: &f{id}"
+
+placements:
+  empty: "&7No virtual image placements are saved."
+  header: "&fVirtual image placements ({count}):"
+  entry: "&b{id}&7 - &f{name}&7, {world} {x}, {y}, {z}, {facing}"
+
+unplace:
+  queued: "&7Removing virtual placement &f{id}&7..."
+  success: "&aRemoved virtual placement &f{id}&a for &f{name}&a."
+
+delete:
+  queued: "&7Saving deletion of &f{name}&7..."
+  success: "&aRemoved the image definition &f{name}&a. Unreferenced URL imports and caches are pruned."
+  success-v2: "&aRemoved the image definition &f{name}&a. Unreferenced URL imports and caches are pruned."
+
+language:
+  current: "&7Detected language: &f{locale}&7. Available: &f{available}"

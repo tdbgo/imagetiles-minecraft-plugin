@@ -1,0 +1,50 @@
+name: ImageTiles
+version: "${version}"
+main: kr.playcity.imagetiles.ImageTilesPlugin
+api-version: "1.13"
+load: POSTWORLD
+description: Imports local or remote images as entity-free virtual tiled displays.
+authors: [PLAYCITY]
+depend: [BKCommonLib]
+libraries:
+  - "org.xerial:sqlite-jdbc:3.50.3.0"
+
+commands:
+  image:
+    description: Manage tiled map images.
+    usage: /image
+    aliases: [imagetiles, itiles]
+
+permissions:
+  imagetiles.use:
+    description: View ImageTiles help, image lists, and image information.
+    default: true
+  imagetiles.create:
+    description: Create tiled map images.
+    default: op
+  imagetiles.create.url:
+    description: Import an image from a public HTTP(S) URL.
+    default: op
+  imagetiles.give:
+    description: Explain the virtual-only policy; physical map items are never created.
+    default: op
+  imagetiles.delete:
+    description: Remove an image definition.
+    default: op
+  imagetiles.place:
+    description: Place and list virtual image displays.
+    default: op
+  imagetiles.unplace:
+    description: Remove virtual image displays.
+    default: op
+  imagetiles.admin:
+    description: Grants every ImageTiles permission.
+    default: op
+    children:
+      imagetiles.use: true
+      imagetiles.create: true
+      imagetiles.create.url: true
+      imagetiles.give: true
+      imagetiles.delete: true
+      imagetiles.place: true
+      imagetiles.unplace: true
